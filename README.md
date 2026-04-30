@@ -1,8 +1,7 @@
 ## Projects
 
-Two MCP servers for AI+human terminal collaboration. Same
-philosophy — AI and human share the same visible terminal — but
-different integration approaches.
+Two MCP servers that put AI and human in the same visible
+terminal.
 
 <div align="center">
   <img src="https://github.com/user-attachments/assets/6ebec366-832f-484a-ae74-285bc754c437" alt="social-image" width="640" />
@@ -18,13 +17,19 @@ and AI controls that exact session.
 
 ### [ripple](https://github.com/yotsuda/ripple)
 
-A standalone MCP server that turns any shell, REPL, or debugger
-into a shared-console surface. 19 adapters out of the box: bash /
-pwsh / zsh / cmd, 12 REPLs (python, node, fsi, jshell, groovy,
-racket, sbcl, ccl, abcl, lua, deno, sqlite3), and 3 debuggers
-(perldb / jdb / pdb). Switch between them per-command within one
-MCP session. C# NativeAOT, distributed via npm with Authenticode
-signing and SLSA provenance.
+A standalone MCP server, built on a PTY foundation, that turns
+any shell, REPL, or debugger into a shared-console surface. 19
+adapters out of the box: bash / pwsh / zsh / cmd, 12 REPLs
+(python, node, fsi, jshell, groovy, racket, sbcl, ccl, abcl, lua,
+deno, sqlite3), and 3 debuggers (perldb / jdb / pdb). Switch
+between them per-command within one MCP session. C# NativeAOT,
+distributed via npm with Authenticode signing and SLSA provenance.
+
+ripple is a **functional superset** of PowerShell.MCP. Because the shell
+runs under a real PTY, ripple lifts PowerShell.MCP's structural
+limits: Ctrl+C interrupts AI commands, external-process stderr is
+captured, and AI can respond to interactive prompts (`Read-Host`,
+ssh passphrases, …).
 
 ### Differences at a glance
 
