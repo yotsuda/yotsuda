@@ -26,10 +26,9 @@ between them per-command within one MCP session. C# NativeAOT,
 distributed via npm with Authenticode signing and SLSA provenance.
 
 ripple is a **functional superset** of PowerShell.MCP. Because the shell
-runs under a real PTY, ripple lifts PowerShell.MCP's structural
-limits: Ctrl+C interrupts AI commands, external-process stderr is
-captured, and AI can respond to interactive prompts (`Read-Host`,
-ssh passphrases, …).
+runs under a real PTY, ripple lifts PowerShell.MCP's remaining
+structural limits: Ctrl+C interrupts AI commands, and AI can
+respond to interactive prompts (`Read-Host`, ssh passphrases, …).
 
 ### Differences at a glance
 
@@ -42,7 +41,6 @@ ssh passphrases, …).
 | **Peek at a live console** | Not supported | `peek_console` tool lets either side watch what the other is doing in any active console |
 | **Ctrl+C to interrupt commands** | Doesn't work on AI commands; close the window to escape | Both user and AI can Ctrl+C, and it interrupts any command regardless of who issued it |
 | **Interactive prompt response** (`Read-Host`, `read -p`) | User only | User or AI |
-| **Stream capture** | PowerShell streams (Success / Information / Warning / Error) captured separately. Verbose / Debug visible on console only. **External-process stderr not captured and not shown.** | Single PTY merged stream — everything that reaches the terminal is captured, including external-process stderr |
 | **File-operation tools** | PowerShell cmdlets (`Show-TextFiles`, `Add-LinesToFile`, …) | MCP tools (`read_file`, `edit_file`, `find_files`, …) — same problem space as Claude Code's built-ins |
 | **Platforms** | Windows / Linux / macOS, validated | Code: cross-platform. Published: Windows; Linux / macOS under-tested |
 | **Signing** | PSGallery-signed | Authenticode (Azure Key Vault) + npm SLSA provenance |
