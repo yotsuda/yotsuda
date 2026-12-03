@@ -42,7 +42,7 @@ respond to interactive prompts (`Read-Host`, ssh passphrases, …).
 | **Ctrl+C to interrupt commands** | Doesn't work on AI commands; close the window to escape | Both user and AI can Ctrl+C, and it interrupts any command regardless of who issued it |
 | **Interactive prompt response** (`Read-Host`, `read -p`) | User only | User or AI |
 | **File-operation tools** | PowerShell cmdlets (`Show-TextFiles`, `Add-LinesToFile`, …) | MCP tools (`read_file`, `edit_file`, `find_files`, …) — same problem space as Claude Code's built-ins |
-| **Platforms** | Windows / Linux / macOS, validated | Code: cross-platform. Published: Windows; Linux / macOS under-tested |
+| **Platforms** | Windows / Linux / macOS, validated | Windows x64 / Linux x64 / macOS arm64 via npm. Unit tests run on all three in CI; shells and REPLs are exercised mostly on Windows |
 | **Signing** | PSGallery-signed | Authenticode (Azure Key Vault) + npm SLSA provenance |
 
 **Both projects' file tools** auto-detect file encoding (UTF-8 /
