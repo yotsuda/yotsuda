@@ -15,29 +15,29 @@ PSGallery, .NET, CLI tools) — to MCP-compatible AI clients. You
 can also `Import-Module` into an already-running elevated pwsh,
 and AI controls that exact session.
 
-### [ripple](https://github.com/yotsuda/ripple)
+### [SplashShell](https://github.com/yotsuda/SplashShell)
 
 A standalone MCP server, built on a PTY foundation, that turns
-any shell, REPL, or debugger into a shared-console surface. 19
-adapters out of the box: bash / pwsh / zsh / cmd, 12 REPLs
+any shell, REPL, or debugger into a shared-console surface. 20
+adapters out of the box: bash / pwsh / zsh / cmd, 13 REPLs
 (python, node, fsi, jshell, groovy, racket, sbcl, ccl, abcl, lua,
-deno, sqlite3), and 3 debuggers (perldb / jdb / pdb). Switch
+deno, sqlite3, babashka), and 3 debuggers (perldb / jdb / pdb). Switch
 between them per-command within one MCP session. C# NativeAOT,
 distributed via npm with Authenticode signing and SLSA provenance.
 
-ripple is a **functional superset** of PowerShell.MCP. Because the shell
-runs under a real PTY, ripple lifts PowerShell.MCP's remaining
+SplashShell is a **functional superset** of PowerShell.MCP. Because the shell
+runs under a real PTY, SplashShell lifts PowerShell.MCP's remaining
 structural limits: Ctrl+C interrupts AI commands, and AI can
 respond to interactive prompts (`Read-Host`, ssh passphrases, …).
 
 ### Differences at a glance
 
-|  | **PowerShell.MCP** | **ripple** |
+|  | **PowerShell.MCP** | **SplashShell** |
 |---|---|---|
-| **Install** | `Install-Module PowerShell.MCP` | `npm i -g @ytsuda/ripple` |
+| **Install** | `Install-Module PowerShell.MCP` | `npm i -g splashshell` |
 | **Runtime** | PowerShell module | Standalone NativeAOT binary |
-| **Operates** | pwsh only | 19 adapters (shells / REPLs / debuggers), per-command switchable |
-| **Attach to an existing session** | Yes — `Import-Module` into any running pwsh, including elevated | No — ripple only operates on consoles it spawned |
+| **Operates** | pwsh only | 20 adapters (shells / REPLs / debuggers), per-command switchable |
+| **Attach to an existing session** | Yes — `Import-Module` into any running pwsh, including elevated | No — SplashShell only operates on consoles it spawned |
 | **Peek at a live console** | Not supported | `peek_console` tool lets either side watch what the other is doing in any active console |
 | **Ctrl+C to interrupt commands** | Doesn't work on AI commands; close the window to escape | Both user and AI can Ctrl+C, and it interrupts any command regardless of who issued it |
 | **Interactive prompt response** (`Read-Host`, `read -p`) | User only | User or AI |
